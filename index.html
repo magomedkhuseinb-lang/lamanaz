@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LamanAz – маркетинговое агентство</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #000;
+      color: #fff;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3 {
+      font-weight: 700;
+    }
+    h1 {
+      font-size: 2em;
+      margin: 0 0 0.5em;
+    }
+    @media (min-width: 768px) {
+      h1 { font-size: 3em; }
+    }
+    h2 {
+      font-size: 1.5em;
+      margin-bottom: 1em;
+      text-transform: uppercase;
+    }
+    h3 {
+      font-size: 1.2em;
+      margin: 0.5em 0;
+    }
+    p {
+      margin: 0.5em 0;
+    }
+    /* Section container */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+    /* Hero section */
+    #hero {
+      text-align: center;
+      padding-top: 100px;
+      padding-bottom: 80px;
+    }
+    #hero .subtitle {
+      font-size: 1.1em;
+      color: #ccc;
+      margin-bottom: 1.5em;
+    }
+    /* Buttons */
+    .btn {
+      background-color: #ffdd00;
+      color: #000;
+      text-decoration: none;
+      display: inline-block;
+      padding: 15px 25px;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+    .btn:hover {
+      background-color: #e6c200;
+    }
+    /* Services section */
+    #services .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .service-card {
+      background-color: #222;
+      padding: 20px;
+      border-radius: 5px;
+      text-align: center;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+    .service-card:hover {
+      background-color: #333;
+      transform: translateY(-5px);
+    }
+    .service-card .icon {
+      font-size: 2em;
+      margin-bottom: 0.5em;
+    }
+    .service-card p {
+      margin: 0;
+      font-weight: 600;
+    }
+    /* Industries section */
+    #industries .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+    @media (min-width: 768px) {
+      #industries .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .industry-item .icon {
+      font-size: 2em;
+      margin-bottom: 0.3em;
+    }
+    .industry-item p {
+      margin: 0.2em 0 0.5em;
+      font-size: 0.95em;
+      color: #ccc;
+    }
+    /* Cases section */
+    #cases .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+    .case {
+      font-size: 1.1em;
+    }
+    .case .value {
+      display: block;
+      font-size: 2em;
+      font-weight: bold;
+      color: #ffdd00;
+    }
+    .case .label {
+      font-size: 0.9em;
+      color: #ccc;
+    }
+    /* Tariffs section */
+    #tariffs .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .tariff {
+      background-color: #111;
+      border: 1px solid #333;
+      border-radius: 5px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tariff h3 {
+      text-transform: uppercase;
+      font-size: 1.2em;
+    }
+    .tariff .price {
+      font-size: 1.4em;
+      font-weight: bold;
+      margin: 0.5em 0 0.8em;
+    }
+    .tariff ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1em;
+    }
+    .tariff ul li {
+      margin: 0.3em 0;
+    }
+    .tariff .btn {
+      margin-top: auto;
+      text-transform: uppercase;
+    }
+    /* Trust section (About company) */
+    #trust p {
+      margin-bottom: 1em;
+    }
+    .logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    .logos img {
+      display: block;
+      width: 120px;
+      height: auto;
+      opacity: 0.8;
+    }
+    /* Contacts section */
+    #contact .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 40px;
+    }
+    #contact .contact-details {
+      flex: 1 1 300px;
+    }
+    #contact .contact-details p {
+      margin: 0.3em 0;
+    }
+    #contact .qr {
+      text-align: center;
+    }
+    #contact .qr img {
+      width: 150px;
+      height: auto;
+      margin-bottom: 0.5em;
+    }
+    /* Link styling */
+    a {
+      color: #ffdd00;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    /* Hero fade-in animation */
+    #hero h1, #hero .subtitle, #hero .btn {
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards;
+    }
+    #hero .subtitle { animation-delay: 0.3s; }
+    #hero .btn { animation-delay: 0.6s; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section id="hero">
+    <h1>Маркетинг, который продаёт</h1>
+    <p class="subtitle">В среднем продажи растут на 85% за первые 2 месяца</p>
+    <a href="https://wa.me/79991234567" class="btn">Написать в WhatsApp</a>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <h2>Услуги</h2>
+    <div class="cards">
+      <div class="service-card">
+        <div class="icon">📍</div>
+        <p>Больше клиентов с Яндекс.Карт</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">💬</div>
+        <p>Повторные продажи через SMS-рассылку</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">📣</div>
+        <p>Лиды из соцсетей каждый день</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">📈</div>
+        <p>Контекстная реклама с высокой окупаемостью</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries Section -->
+  <section id="industries">
+    <h2>Сферы, с которыми мы работаем</h2>
+    <div class="grid">
+      <div class="industry-item">
+        <div class="icon">🏗️</div>
+        <p>Клиенты для строительных компаний</p>
+      </div>
+      <div class="industry-item">
+        <div class="icon">🍔</div>
+        <p>Посетители для кафе и ресторанов</p>
+      </div>
+      <div class="industry-item">
+        <div class="icon">🚗</div>
+        <p>Клиенты для автосалонов</p>
+      </div>
+      <div class="industry-item">
+        <div class="icon">🛍️</div>
+        <p>Покупатели для магазинов</p>
+      </div>
+      <div class="industry-item">
+        <div class="icon">🎓</div>
+        <p>Ученики для школ и курсов</p>
+      </div>
+      <div class="industry-item">
+        <div class="icon">🎉</div>
+        <p>Зрители для мероприятий</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cases Section -->
+  <section id="cases">
+    <h2>Кейсы</h2>
+    <div class="grid">
+      <div class="case">
+        <span class="value">+30%</span>
+        <span class="label">звонков за 2 недели</span>
+      </div>
+      <div class="case">
+        <span class="value">+47</span>
+        <span class="label">заказов за месяц</span>
+      </div>
+      <div class="case">
+        <span class="value">+150%</span>
+        <span class="label">трафика за 3 месяца</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tariffs Section -->
+  <section id="tariffs">
+    <h2>Тарифы</h2>
+    <div class="grid">
+      <div class="tariff">
+        <h3>Старт</h3>
+        <p class="price">15&nbsp;000 ₽/мес.</p>
+        <ul>
+          <li>1 рекламный канал</li>
+          <li>До 100 лидов в месяц</li>
+          <li>Базовая аналитика</li>
+        </ul>
+        <a href="#contact" class="btn">Выбрать</a>
+      </div>
+      <div class="tariff">
+        <h3>Рост</h3>
+        <p class="price">30&nbsp;000 ₽/мес.</p>
+        <ul>
+          <li>3 рекламных канала</li>
+          <li>До 300 лидов в месяц</li>
+          <li>Расширенная аналитика</li>
+          <li>Персональный менеджер</li>
+        </ul>
+        <a href="#contact" class="btn">Выбрать</a>
+      </div>
+      <div class="tariff">
+        <h3>Бизнес</h3>
+        <p class="price">60&nbsp;000 ₽/мес.</p>
+        <ul>
+          <li>5 рекламных каналов</li>
+          <li>Неограниченные лиды</li>
+          <li>Полный аналитический отчёт</li>
+          <li>Индивидуальная стратегия</li>
+          <li>Приоритетная поддержка</li>
+        </ul>
+        <a href="#contact" class="btn">Выбрать</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust/About Section -->
+  <section id="trust">
+    <h2>О LamanAz</h2>
+    <p>LamanAz — маркетинговое агентство из Грозного, работаем по всему Северному Кавказу.</p>
+    <p>Мы специализируемся на digital-маркетинге с использованием нейросетей, чтобы добиваться максимальных результатов для наших клиентов.</p>
+    <p><strong>Гарантия возврата денег:</strong> вернём деньги, если не будет результата.</p>
+    <p><strong>Нам доверяют:</strong></p>
+    <div class="logos">
+      <img src="https://via.placeholder.com/120x60?text=Logo" alt="Логотип клиента 1" />
+      <img src="https://via.placeholder.com/120x60?text=Logo" alt="Логотип клиента 2" />
+      <img src="https://via.placeholder.com/120x60?text=Logo" alt="Логотип клиента 3" />
+      <img src="https://via.placeholder.com/120x60?text=Logo" alt="Логотип клиента 4" />
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Контакты</h2>
+    <div class="contact-grid">
+      <div class="contact-details">
+        <a href="https://wa.me/79991234567" class="btn">Написать в WhatsApp</a>
+        <p>📞 <a href="tel:+79991234567">+7 (999) 123-45-67</a></p>
+        <p>✉️ <a href="mailto:info@lamanaz.ru">info@lamanaz.ru</a></p>
+        <p>📍 Грозный, работаем по всему СКФО</p>
+      </div>
+      <div class="qr">
+        <img src="https://via.placeholder.com/150?text=QR" alt="QR-код для контакта" />
+        <p style="color: #ccc; font-size: 0.9em;">Сканируйте для быстрого контакта</p>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
